@@ -1,11 +1,12 @@
 Summary:	Gtk implementation of xdg-desktop-portal
 Name:		xdg-desktop-portal-gtk
 Version:	1.15.3
-Release:	1
+Release:	2
 License:	LGPL v2.1+
 Group:		X11/Applications
 Source0:	https://github.com/flatpak/xdg-desktop-portal-gtk/releases/download/%{version}/%{name}-%{version}.tar.xz
 # Source0-md5:	2d6e2ad2953c386a1db11618fa3803b0
+Patch0:		print-portal-fd.patch
 URL:		https://github.com/flatpak/xdg-desktop-portal-gtk
 BuildRequires:	fontconfig-devel
 BuildRequires:	gettext-tools
@@ -33,6 +34,7 @@ org.gnome.Screensaver D-Bus interfaces.
 
 %prep
 %setup -q
+%patch -P0 -p1
 
 %build
 %meson \
